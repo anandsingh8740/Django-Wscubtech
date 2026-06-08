@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .hero {
+        height: 72vh;
+        min-height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        position: relative;
+        background-image: url('{% static "img/hero_bg.svg" %}');
+        background-size: cover;
+        background-position: center center;
+    } 
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.55));
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 900px;
+        padding: 0 20px;
+    }
+
+    .hero-subtitle { letter-spacing: 2px; font-size: 14px; color: rgba(255,255,255,0.9); margin-bottom: 12px; }
+    .hero-title { font-size: 64px; font-weight: 800; margin: 0 0 16px; }
+    .hero-desc { color: rgba(255,255,255,0.9); max-width: 640px; margin: 0 auto 22px; }
+
+    .hero-cta { display:inline-block; background:#fff; color:#111; padding:12px 28px; border-radius:36px; text-decoration:none; font-weight:600; }
+
+    /* Floating author portrait (bottom-right) */
+    .author-hero { position: fixed; right: 18px; bottom: 12px; width: 220px; z-index: 1200; pointer-events:none; }
+
+    /* Bottom banner */
+    .bottom-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100; }
+
+    @media (max-width:900px){
+        .hero-title{ font-size:32px }
+        .author-hero{ width:120px }
+        .hero{ height:60vh }
+    }
+</style>
+
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-subtitle">DISCOVER THE COLORFUL WORLD</div>
+        <h1 class="hero-title">NEW TRIP</h1>
+        <p class="hero-desc">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod temp or incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</p>
+        <a class="hero-cta" href="#">DISCOVER NOW</a>
+    </div>
+</section>
+
+<!-- floating portrait and banner to match screenshot -->
+<img src="{% static 'img/news_author.svg' %}" class="author-hero" alt="Author" />
+<div class="bottom-banner">
+    <img src="{% static 'img/news_pasted2.svg' %}" style="width:100%;display:block;" alt="Banner"/>
+</div>
+
+<!-- simple news ticker below hero (keeps previous behaviour) -->
+<div style="background:#fff;padding:8px 14px;margin-top:12px;">
+    <marquee onmouseover="this.stop()" onmouseout="this.start()">
+        {% for news in newsData %}
+            <a href="/newsdeatails/{{ news.news_slug }}">{{ news.news_title }}</a>&nbsp;&nbsp;&nbsp;
+        {% endfor %}
+    </marquee>
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="contact-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <h2 class="contact-title">Let's get together and talk</h2>
+                <p class="contact-lead">Please fill up the form below to connect with us. It will be routed to the person best able to provide you assistance. A WsCube Tech representative will contact you shortly.</p>
+
+                <form method="post" action="{% url 'saveenquiry' %}" id="contact" class="contact-form" novalidate>
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input class="form-control" type="text" name="name" id="name" placeholder="Name" />
+                    </div>
+                    <div class="form-group">
+                        <input class="form-control" type="email" name="email" id="email" placeholder="Email" />
+                    </div>
+                    <div class="form-group">
+                        <input class="form-control" type="tel" name="phone" id="phone" placeholder="Phone" />
+                    </div>
+                    <div class="form-group">
+                        <input class="form-control" type="text" name="website" id="website" placeholder="Website Name" />
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" name="message" id="message" rows="6" placeholder="Message"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Submit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-md-4">
+                <div class="contact-sidebar">
+                    <h4 class="brand">WsCube Tech</h4>
+                    <p class="address">First Floor, Laxmi Tower, Bhaskar Circle,<br/>Ratanada Jodhpur - Rajasthan - India (342001)</p>
+
+                    <h5>Mobile</h5>
+                    <p class="muted">+91 90242-44886, +91 92696-98122</p>
+
+                    <h5>Email</h5>
+                    <p class="muted">info@wscubetech.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- floating instructor overlay (place image at static/img/contact_overlay.svg) -->
+    <img src="{% static 'img/contact_overlay.svg' %}" alt="Instructor" class="contact-overlay" />
+
+    <!-- fixed bottom banner -->
+    <div class="contact-bottom-banner">Looking for Django &amp; Python Online Training? Call us at : +91 9024244886 / +91 9269698122 or visit www.wscubetech.com</div>
+
+    <style>
+        .contact-title{ font-size:30px; margin-top:18px; }
+        .contact-lead{ color:#666; margin-bottom:18px; }
+        .form-control{ width:100%; padding:12px; border:1px solid #e6e6e6; margin-bottom:12px; border-radius:2px; }
+        textarea.form-control{ min-height:140px; }
+        .form-actions{ text-align:center; margin-top:12px; }
+        .btn-submit{ background:#1abc9c; color:#fff; border:none; padding:10px 36px; border-radius:3px; cursor:pointer; }
+        .contact-sidebar{ padding-left:24px; border-left:1px solid #eee; }
+        .brand{ background:#eaf6ff; display:inline-block; padding:6px 10px; color:#0b87b6; border-radius:3px; }
+        .muted{ color:#666; }
+        .contact-overlay{ position:fixed; right:24px; bottom:72px; width:220px; max-width:28%; z-index:9999; border-radius:6px; box-shadow:0 8px 20px rgba(0,0,0,0.18); }
+        .contact-bottom-banner{ position:fixed; left:0; right:0; bottom:0; background:#0b93c6; color:#fff; padding:14px 12px; text-align:center; font-weight:700; z-index:9998; }
+        @media (max-width:900px){ .contact-overlay{ display:none; } .contact-sidebar{ border-left:none; padding-left:0; } }
+    </style>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Start about Area -->
+<section class="feature-area section-gap" id="service">
+<div class="container">
+    <div class="row d-flex justify-content-center">
+        <div class="manu-content pb-60 col-lg-8">
+            <h1 class="title text-center">
+            <h1 class="mb-10">Calculator</h1>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-12">
+        <form method="post" >
+            {%csrf_token %}
+            <label>Value 1</label></br>
+            <input type="text" name="num1" class="form-control" size="100"/></br>
+            <label>Select OPR...</label></br>
+            <select name ="opr" class="form-control">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+        </br>
+            <label>Value 2</label></br>
+            <input type="text" name="num2" class="form-control" size="100"/>
+            </br>
+            <button type ="submit">Calculate</button>
+        </br>
+            <label>Output</label>
+        </br>
+            <input type="text" value="{{c}}" class="form-control" size="100"/>
+        </form>
+    </div>    
+</div>
+</section>
+<!-- End about Area -->
+ {% endblock %}

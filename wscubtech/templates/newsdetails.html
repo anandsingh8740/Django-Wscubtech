@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .news-container {
+        max-width: 1100px;
+        margin: 60px auto;
+        padding: 40px 20px;
+        position: relative;
+        background: #fff;
+    }
+
+    .news-hero {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .news-hero h1 {
+        font-size: 40px;
+        margin: 0 0 24px;
+        color: #111;
+        font-weight: 700;
+    }
+
+    .news-body {
+        color: #666;
+        line-height: 1.8;
+        font-size: 15px;
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    /* Fixed author image overlay on the bottom-right like the screenshot */
+    .author-overlay {
+        position: fixed;
+        right: 28px;
+        bottom: 18px;
+        width: 220px;
+        max-width: 28vw;
+        z-index: 1200;
+        pointer-events: none;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        border-radius: 6px;
+        background: transparent;
+    }
+
+    /* Pasted banner (left bottom) */
+    .pasted-overlay {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        width: 460px;
+        max-width: 60vw;
+        z-index: 1100;
+        pointer-events: none;
+        border-radius: 4px;
+    }
+
+    /* Keep responsive on small screens */
+    @media (max-width: 900px) {
+        .news-hero h1 { font-size: 28px; }
+        .author-overlay { width: 140px; right: 12px; bottom: 12px; }
+        .news-container { margin: 30px 12px; padding: 20px; }
+    }
+</style>
+
+<main class="news-container">
+    <section class="news-hero">
+        <h1 class="mb-10">{{ newsDetails.news_title|default:'Why do we use it?' }}</h1>
+    </section>
+
+    <section class="news-body">
+        <p>
+            It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.
+        </p>
+
+        <p>
+            Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
+        </p>
+
+        <p>
+            It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters.
+        </p>
+        
+    </section>
+</main>
+<!-- pasted banner image (screenshot banner) -->
+<div class = "single-info-row">
+    <div class="col-12">
+<!-- {% if newsDetails and newsDetails.news_image %} -->
+  {% if newsDetails.news_image != NULL %}
+    <img src="{{ newsDetails.news_image.url }}" class="img-fluid" />
+{% endif %}    
+</div>
+
+<div class="col-lg-6 col-md-12">
+    <div class="bg-white p-5">
+        {{newsDetails.news_dese | safe}}
+    </div>
+</div>
+{% endif %}
+
+<!-- author overlay image to match the screenshot's floating portrait -->
+<div style="text-align:center; margin:18px 0 6px;">
+    <h2 style="font-size:22px; color:#111; font-weight:700; margin:0;">What is Lorem Ipsum? &nbsp;&nbsp; Why do we use it?</h2>
+</div>
+<img src="{% static 'img/news_author.svg' %}" alt="Author" class="author-overlay" />
+
+
+
+{% endblock %}

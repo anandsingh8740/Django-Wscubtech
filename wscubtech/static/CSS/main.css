@@ -1,0 +1,51 @@
+/*------------------Color variations ----------------*/
+/* Medium Layout: 128px */
+/* Tablet Layout: 768px */
+/* Mobile Layout: 320px */
+/* Wide Mobile Layout: 480px */
+
+/*======================================= */
+/* Basic Style
+/*======================================= */
+
+::-moz-selection {
+    background: #0095da;
+    color: white;
+}
+
+::-webkit-input-placeholder {
+    /*WebKit, Blink, Edge */
+    color: #777777;
+    font-weight: 300;
+}
+
+:-moz-placeholder {
+    /*Mozilla Firefox 4 to 18 */
+    color: #777777;
+    opacity: 1;
+    font-weight: 300;
+}
+
+:-ms-input-placeholder {
+    /*Internet Explorer 10-11 */
+    color: #777777;
+    font-weight: 300;
+}
+
+
+marquee{
+    width: 100%;
+    height: 50px;
+    position: relative;
+    margin-bottom: 40px;
+    margin-top: 27px;
+    color: white;
+    z-index: 999;
+    line-height: 50px;
+    background-color: red;
+}
+
+marquee a{
+    color: #fff;
+    font-weight: bold;
+}

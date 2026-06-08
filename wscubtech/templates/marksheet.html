@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Start about Area -->
+<section class="feature-area section-gap" id="service">
+<div class="container">
+    <div class="row d-flex justify-content-center">
+        <div class="manu-content pb-60 col-lg-8">
+            <h1 class="title text-center">
+            <h1 class="mb-10">MarkSheet</h1>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-12">
+        <form method="post" >
+            {%csrf_token %}
+            <label>Subject1</label></br>
+            <input type="text" name="subject1" class="form-control" size="100"/></br>
+            <label>Subject2</label></br>
+            <input type="text" name="subject2" class="form-control" size="100"/></br>
+            <label>Subject3</label></br>
+            <input type="text" name="subject3" class="form-control" size="100"/></br>
+            <label>Subject4</label></br>
+            <input type="text" name="subject4" class="form-control" size="100"/></br>
+            <label>Subject5</label></br>
+            <input type="text" name="subject5" class="form-control" size="100"/></br>
+            <button type ="submit">MarkSheet</button></br>
+            <label>Total</label></br>
+
+            <input type="text" value="{{total}}" class="form-control" size="100"/></br>
+            <label>Percentage</label></br>
+
+            <input type="text" value="{{per}}" class="form-control" size="100"/></br>
+            <label>Division</label></br>
+            
+        <!-- </br>
+            <label>Value 2</label></br>
+            <input type="text" name="num2" class="form-control" size="100"/>
+            </br>
+            <button type ="submit">Calculate</button>
+        </br>
+            <label>Output</label>
+        </br> -->
+            <input type="text" value="{{div}}" class="form-control" size="100"/>
+        </form>
+    </div>    
+</div>
+</section>
+<!-- End about Area -->
+ {% endblock %}`
